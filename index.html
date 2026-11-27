@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>台灣中醫師口碑地圖 — Threads 真實評語整理</title>
+<meta name="description" content="整理 Threads 上台灣網友真實推薦的中醫師與診所，聯絡方式經公開醫療機構資料核實。">
+<style>
+:root{--bg:#f7f5f0;--card:#fff;--ink:#1f2a24;--muted:#66736c;--green:#2e6b4f;--line:#e3ded2}
+*{box-sizing:border-box}body{margin:0;font-family:-apple-system,"PingFang TC","Microsoft JhengHei",sans-serif;background:var(--bg);color:var(--ink)}
+header{padding:40px 20px 20px;max-width:980px;margin:auto}
+h1{margin:0 0 10px;font-size:32px;line-height:1.2}
+.sub{color:var(--muted);line-height:1.7;max-width:760px}
+.notice{background:#fff7e6;border:1px solid #f0d48a;border-radius:12px;padding:12px 16px;line-height:1.6;font-size:14px;margin-top:16px}
+.controls{max-width:980px;margin:0 auto;padding:0 20px 10px;display:flex;gap:10px;flex-wrap:wrap}
+.controls input,.controls select{padding:11px 14px;border:1px solid var(--line);border-radius:999px;font-size:15px;background:#fff}
+.controls input{flex:1;min-width:220px}
+main{max-width:980px;margin:auto;padding:10px 20px 50px;display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;display:flex;flex-direction:column;gap:10px}
+.city{font-size:13px;color:var(--green);font-weight:700;letter-spacing:.06em}
+.card h2{margin:0;font-size:20px}.doctor{font-weight:700}
+.quote{background:#f1f6f2;border-left:4px solid var(--green);padding:10px 12px;border-radius:8px;line-height:1.6;font-size:14px}
+.meta{font-size:14px;color:var(--muted);line-height:1.7}
+.tags{display:flex;gap:6px;flex-wrap:wrap}.tag{font-size:12px;background:#eef1ea;padding:4px 8px;border-radius:999px}
+.actions{margin-top:auto;display:flex;gap:8px;flex-wrap:wrap}
+.btn{text-decoration:none;padding:9px 13px;border-radius:999px;font-size:14px;border:1px solid var(--green);color:var(--green)}
+.btn.primary{background:var(--green);color:#fff}
+footer{max-width:980px;margin:auto;padding:0 20px 40px;color:var(--muted);font-size:13px;line-height:1.7}
+.empty{grid-column:1/-1;text-align:center;color:var(--muted);padding:40px}
+</style>
+</head>
+<body>
+<header>
+  <h1>🌿 台灣中醫師口碑地圖</h1>
+  <p class="sub">來源係 <strong>Threads 上台灣網友嘅真實求醫經驗同留言推薦</strong>，唔係診所廣告。每間診所嘅電話同地址，都再對照官方網站／健保醫療機構公開資料核實過，先會放上嚟。</p>
+  <div class="notice">⚠️ 本站只整理公開口碑資訊，唔構成醫療建議，亦唔保證療效。就診前請先打電話確認門診時間、醫師排班同掛號方式；身體不適請尋求合資格醫師診斷。</div>
+</header>
+
+<div class="controls">
+  <input id="q" type="search" placeholder="搜尋：醫師、診所、專長、地區…">
+  <select id="city"><option value="">全部縣市</option></select>
+  <select id="spec"><option value="">全部專長</option><option>婦科調理</option><option>針灸</option><option>把脈調理</option><option>睡眠</option><option>腸胃／皮膚</option><option>痠痛</option><option>兒少／家庭</option><option>鼻過敏／呼吸</option></select>
+</div>
+
+<main id="list"></main>
+
+<footer>
+  <p>資料整理日期：2026-11-28。每張卡都有「Threads 原始來源」連結，評語為該帖／留言嘅撮要，原文以連結為準。如診所資料有誤或希望下架，請聯絡網站維護者更正。</p>
+  <p>入選原則：① Threads 有具體個人經驗描述（唔收純診所自家宣傳）；② 醫師同診所名可核實；③ 電話／地址可喺公開醫療資料核對。</p>
+</footer>
+
+<script>
+const DATA=[
+ {city:"台北市",area:"大同區",clinic:"翰鳴堂中醫診所",doctor:"周宗翰 醫師",spec:["婦科調理","針灸","把脈調理"],quote:"脆友推薦：把脈和針灸都很厲害，在別的中醫需要吃水藥、調理有限，只有周醫師用粉藥，就很有效地調好狀況。",phone:"02-2559-8539",address:"台北市大同區重慶北路一段83巷6號",site:"https://mingtangclinics.com/",source:"https://www.threads.com/@yww4869/post/DEYsNLnzy9Q"},
+ {city:"台北市",area:"中正區 · 善導寺附近",clinic:"晉暘中醫診所",doctor:"林晉宸 醫師",spec:["睡眠","把脈調理"],quote:"網友原本腸胃問題去看，分享睡眠同經痛都有改善，形容診所「很不錯」。",phone:"02-2368-3300",address:"台北市中正區杭州南路一段14巷1號1樓",site:"",source:"https://www.threads.com/@echron2001/post/DZ-tOCQgfHI"},
+ {city:"新北市",area:"林口區",clinic:"元康中醫診所",doctor:"黃醫師（院長）",spec:["針灸","痠痛"],quote:"Threads 影片推薦針灸療程見效；留言補充：黃醫師人很好、真的很厲害，但病人多、要排隊等候。",phone:"02-2608-9690",address:"新北市林口區文化二路一段168號1樓",site:"",source:"https://www.threads.com/@le_bai__a35/post/Df_hFdggcSr"},
+ {city:"新竹縣",area:"湖口鄉 · 湖口老街",clinic:"仁安中醫診所",doctor:"周德勝 醫師",spec:["把脈調理"],quote:"爆紅帖（4.6K 讚）：80幾歲老醫師把脈左右手各1、2秒，講得完全中，版主偏頭痛被精準講中。每日限掛50人，早上9–10點掛號，要早到。",phone:"03-5692603",address:"新竹縣湖口鄉湖口老街257號",site:"",source:"https://www.threads.com/@mittynomad/post/DfGmbmyGA6Z"},
+ {city:"台中市",area:"北屯區",clinic:"翰醫堂崇德中醫診所",doctor:"黃宇群 醫師",spec:["婦科調理","腸胃／皮膚","把脈調理"],quote:"喺多個台中求推薦帖被重複點名：調理身體、腸胃問題都有網友指定黃宇群醫師，並附上崇德／公益兩院地址。",phone:"04-2247-7000",address:"台中市北屯區崇德路二段143號1-2樓",site:"https://hanyitang.tw/",source:"https://www.threads.com/@nacl216/post/DaQKss_E6mn"},
+ {city:"台中市",area:"西區",clinic:"常榮中醫診所",doctor:"陳建鈞 醫師",spec:["腸胃／皮膚"],quote:"台中慢性蕁麻疹求助帖中，網友直接點名常榮中醫陳建鈞醫生，並附完整地址；另一帖亦推薦同院葉易樺醫師。",phone:"04-2323-0758",address:"台中市西區台灣大道二段547號",site:"https://crcmc.com.tw/",source:"https://www.threads.com/@chiaopantw/post/DgChGOco3JU"},
+ {city:"高雄市",area:"三民區",clinic:"陽明馬光中醫診所",doctor:"林美秀 院長（另推莊博甯醫師）",spec:["婦科調理","把脈調理"],quote:"高雄求醫帖留言：給林美秀院長調婦科超厲害，把脈就察覺焦慮，亦幫忙處理產後糖尿病前期；同帖另推莊博甯醫師調經。",phone:"07-3851071",address:"高雄市三民區陽明路71號1-3樓",site:"https://www.ma-kuang.com.tw/",source:"https://www.threads.com/@haohao.8633/post/DbYjRoDE80w"},
+ {city:"高雄市",area:"鳳山區",clinic:"鳳林至和中醫診所",doctor:"至和中醫團隊",spec:["兒少／家庭","婦科調理"],quote:"同一高雄求醫帖留言推薦：鳳山可以參考鳳林至和中醫；網友形容至和專長兒少成長同家庭照護，會按個人狀況俾建議。",phone:"07-7829177",address:"高雄市鳳山區鳳林路298號1樓",site:"https://www.zhihe.com.tw/",source:"https://www.threads.com/@haohao.8633/post/DbYjRoDE80w"},
+ {city:"桃園市",area:"中壢區 · 內壢",clinic:"澄美中醫診所",doctor:"澄美中醫團隊",spec:["睡眠","把脈調理"],quote:"桃園失眠求助帖留言：內壢澄美！最近因為失眠有去調身體，針對自律神經失調相關失眠，網友形容有即時改善。",phone:"03-4636100",address:"桃園市中壢區福德路64號1樓",site:"",source:"https://www.threads.com/@echron2001/post/DZ-tOCQgfHI"},
+ {city:"新竹縣",area:"竹北市",clinic:"誠璞中醫診所",doctor:"誠璞中醫團隊",spec:["把脈調理"],quote:"大台北自費中醫求助帖留言提到：新竹誠璞中醫可按個人體質調配水藥，適合想做客製化水煎藥調理嘅人（帖中寫「誠樸」，健保登記名為「誠璞」）。",phone:"03-6685852",address:"新竹縣竹北市福興東路二段156號1樓",site:"",source:"https://www.threads.com/@yww4869/post/DEYsNLnzy9Q"},
+ {city:"台中市",area:"東區",clinic:"一心中醫診所",doctor:"廖宏哲 醫師",spec:["把脈調理"],quote:"台中求推薦帖留言：廖宏哲醫師雖然唔喺原問嘅南屯／西屯，但醫術不錯值得專程去。醫師公會現登記其於一心中醫診所執業。",phone:"04-2213-1390",address:"台中市東區一心街402號",site:"",source:"https://www.threads.com/@bd8673/post/DahM0R0D2k3"},
+ {city:"高雄市",area:"鼓山區 · 近左營",clinic:"華藏中醫診所",doctor:"華藏中醫醫師",spec:["鼻過敏／呼吸"],quote:"高雄左營長期調理求助帖留言：華藏中醫看了快15年，醫師很溫柔，天生的鼻子過敏給他看好的。",phone:"07-5310679",address:"高雄市鼓山區九如四路758號1、2樓",site:"",source:"https://www.threads.com/@dada_770921/post/DW_kA7hAXlz"},
+ {city:"台南市",area:"中西區 · 大同路",clinic:"大同全仁中醫診所",doctor:"周金江 醫師",spec:["痠痛","針灸"],quote:"台南手麻兩個月、西醫復健無改善嘅求助帖，第一個留言就推大同全仁周金江醫師，形容專業、有效。",phone:"06-2159759",address:"台南市中西區大同路一段240號1樓",site:"https://chrcmed.com.tw/",source:"https://www.threads.com/@sss_home413/post/DTslbihETYR"},
+ {city:"台南市",area:"安平區",clinic:"德鈺堂中醫診所",doctor:"德鈺堂中醫團隊",spec:["把脈調理"],quote:"Threads 網友親身實測分享，貼出診所 Google 地圖資料（5.0 分）作推薦，係安平在地口碑之選。",phone:"06-2290651",address:"台南市安平區安平路35號之3",site:"",source:"https://www.threads.com/@calia.106/post/DfZ_-5Zn3jU"},
+ {city:"台南市",area:"北區",clinic:"美娜中醫診所",doctor:"呂美娜 醫師",spec:["婦科調理"],quote:"台南備孕調理求助帖（安南／北／東區）唯一留言直接「推」呂美娜中醫診所呂美娜醫師。",phone:"06-2808026",address:"台南市北區臨安路二段27號1樓",site:"",source:"https://www.threads.com/@annayao0412/post/DYL2vzbEnej"}
+
+];
+const list=document.getElementById('list'),q=document.getElementById('q'),city=document.getElementById('city'),spec=document.getElementById('spec');
+[...new Set(DATA.map(d=>d.city))].forEach(c=>{const o=document.createElement('option');o.textContent=c;city.appendChild(o)});
+function render(){
+ const kw=q.value.trim(),c=city.value,s=spec.value;
+ const rows=DATA.filter(d=>(!c||d.city===c)&&(!s||d.spec.includes(s))&&(!kw||JSON.stringify(d).includes(kw)));
+ list.innerHTML=rows.length?rows.map(d=>`<article class="card">
+   <div class="city">${d.city} · ${d.area}</div><h2>${d.clinic}</h2><div class="doctor">${d.doctor}</div>
+   <div class="tags">${d.spec.map(t=>`<span class="tag">${t}</span>`).join('')}</div>
+   <div class="quote">💬 Threads 評語撮要<br>${d.quote}</div>
+   <div class="meta">📍 ${d.address}<br>☎️ <a href="tel:${d.phone.replace(/-/g,'')}">${d.phone}</a></div>
+   <div class="actions"><a class="btn primary" href="tel:${d.phone.replace(/-/g,'')}">打電話</a>
+   <a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(d.clinic+' '+d.address)}">地圖</a>
+   ${d.site?`<a class="btn" target="_blank" rel="noopener" href="${d.site}">官網</a>`:''}
+   <a class="btn" target="_blank" rel="noopener" href="${d.source}">Threads 原始來源</a></div></article>`).join('')
+ :'<div class="empty">搵唔到符合條件嘅診所，試吓放寬篩選。</div>';
+}
+[q,city,spec].forEach(el=>el.addEventListener('input',render));render();
+</script>
+</body>
+</html>
