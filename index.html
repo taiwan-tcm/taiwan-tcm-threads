@@ -27,13 +27,30 @@ main{max-width:980px;margin:auto;padding:10px 20px 50px;display:grid;grid-templa
 .btn.primary{background:var(--green);color:#fff}
 footer{max-width:980px;margin:auto;padding:0 20px 40px;color:var(--muted);font-size:13px;line-height:1.7}
 .empty{grid-column:1/-1;text-align:center;color:var(--muted);padding:40px}
+.trust{background:#eef5f0;border:1px solid #bcd6c6;border-radius:12px;padding:14px 16px;line-height:1.7;font-size:14px;margin-top:14px}
+.trust h3{margin:0 0 6px;font-size:16px}
+.trust ul{margin:6px 0 0;padding-left:20px}
+.badge{display:inline-block;font-size:12px;padding:4px 9px;border-radius:999px;font-weight:700}
+.badge.multi{background:#dcefe2;color:#1d5c3a}
+.badge.single{background:#fdf0d3;color:#7a5b12}
 </style>
 </head>
 <body>
 <header>
   <h1>🌿 台灣中醫師口碑地圖</h1>
-  <p class="sub">來源係 <strong>Threads 上台灣網友嘅真實求醫經驗同留言推薦</strong>，唔係診所廣告。每間診所嘅電話同地址，都再對照官方網站／健保醫療機構公開資料核實過，先會放上嚟。</p>
-  <div class="notice">⚠️ 本站只整理公開口碑資訊，唔構成醫療建議，亦唔保證療效。就診前請先打電話確認門診時間、醫師排班同掛號方式；身體不適請尋求合資格醫師診斷。</div>
+  <p class="sub">來源係 <strong>Threads 上台灣網友嘅求醫經驗同留言推薦</strong>，唔係診所廣告。每間診所嘅電話同地址，都再對照官方網站／健保醫療機構公開資料核實過，先會放上嚟。</p>
+  <div class="notice">⚠️ 本站只整理公開口碑資訊，唔構成醫療建議，亦唔保證療效。就診前請先打電話確認門診時間、醫師排班同掛號方式；身體不適請尋求合資格醫師診斷。<br>老實講：任何人都冇辦法 100% 保證網上評語冇假 — 所以本站用下面嘅把關同標示方法，令你睇到每則口碑有幾多佐證，再自己判斷。</div>
+  <div class="trust">
+    <h3>🛡️ 點樣防假評語？</h3>
+    <ul>
+      <li><strong>只收個人經驗，唔收廣告：</strong>要有具體求醫過程（症狀、療程、效果）先收；診所自家帳號、業配式帖文、只有一句「推」而冇內容嘅，一律唔收。</li>
+      <li><strong>診所同醫師要查有實據：</strong>診所登記、醫師姓名、電話、地址，全部對照官方網站／健保醫療機構公開資料核實，查唔到就唔上架。</li>
+      <li><strong>每張卡標明佐證強度：</strong>「多位網友獨立推薦」即係唔止一位用家、唔止一個帖講過同一間；「單一來源」即係得一則個人經驗 — 唔係話佢假，但你要更加自行判斷。</li>
+      <li><strong>原文任你查：</strong>每張卡都有 Threads 原始連結，你可以自己睇發文者係咪正常帳號、留言有冇其他人附和或質疑。</li>
+      <li><strong>唔收錢上架：</strong>本站不接受任何付費收錄或排名；發現可疑灌水、來源被刪除或有人提出可信反證，該條目會即時下架複查。</li>
+      <li><strong>更正／下架通道：</strong>如果你係當事人或發現資料有誤、評語有問題，可以去 <a href="https://github.com/taiwan-tcm/taiwan-tcm-threads/issues" target="_blank" rel="noopener">GitHub Issues</a> 提出，我哋會核實後更正或下架。</li>
+    </ul>
+  </div>
 </header>
 
 <div class="controls">
@@ -45,8 +62,9 @@ footer{max-width:980px;margin:auto;padding:0 20px 40px;color:var(--muted);font-s
 <main id="list"></main>
 
 <footer>
-  <p>資料整理日期：2026-11-28。每張卡都有「Threads 原始來源」連結，評語為該帖／留言嘅撮要，原文以連結為準。如診所資料有誤或希望下架，請聯絡網站維護者更正。</p>
-  <p>入選原則：① Threads 有具體個人經驗描述（唔收純診所自家宣傳）；② 醫師同診所名可核實；③ 電話／地址可喺公開醫療資料核對。</p>
+  <p>資料整理日期：2026-11-28。每張卡都有「Threads 原始來源」連結，評語為該帖／留言嘅撮要，原文以連結為準。</p>
+  <p>入選原則：① Threads 有具體個人經驗描述（唔收純診所自家宣傳、唔收業配）；② 醫師同診所名可核實；③ 電話／地址可喺官方／健保公開醫療資料核對；④ 標示佐證強度（多位獨立推薦／單一來源）。本站不接受付費收錄，亦冇辦法保證每則網上評語絕對真實 — 請參考多個來源並自行判斷。</p>
+  <p>更正／下架：如資料有誤、評語有問題，或診所希望下架，請到 <a href="https://github.com/taiwan-tcm/taiwan-tcm-threads/issues" target="_blank" rel="noopener">GitHub Issues</a> 提出；收到可信反證或發現來源失效，該條目會下架複查。</p>
 </footer>
 
 <script>
@@ -71,6 +89,7 @@ const DATA=[
  {city:"台南市",area:"東區 · 東門路二段",clinic:"崇仁中醫診所",doctor:"崇仁中醫醫師",spec:["睡眠","把脈調理","鼻過敏／呼吸"],quote:"網友親身分享：為失眠去崇仁中醫，把脈準確講中過敏性鼻炎、心跳偏快、胃酸逆流同肚痛等問題。",phone:"06-2082222",address:"台南市東區東門路二段215號",site:"https://chongrencmc.com.tw/",source:"https://www.threads.com/@kissa8443/post/DfKTiBKieb0"}
 
 ];
+const MULTI=new Set(["元康中醫診所","翰醫堂崇德中醫診所","常榮中醫診所","好韻中醫診所"]);
 const list=document.getElementById('list'),q=document.getElementById('q'),city=document.getElementById('city'),spec=document.getElementById('spec');
 [...new Set(DATA.map(d=>d.city))].forEach(c=>{const o=document.createElement('option');o.textContent=c;city.appendChild(o)});
 function render(){
@@ -78,6 +97,7 @@ function render(){
  const rows=DATA.filter(d=>(!c||d.city===c)&&(!s||d.spec.includes(s))&&(!kw||JSON.stringify(d).includes(kw)));
  list.innerHTML=rows.length?rows.map(d=>`<article class="card">
    <div class="city">${d.city} · ${d.area}</div><h2>${d.clinic}</h2><div class="doctor">${d.doctor}</div>
+   <div>${MULTI.has(d.clinic)?'<span class="badge multi">🛡️ 多位網友獨立推薦 · 登記及聯絡已核實</span>':'<span class="badge single">單一來源 · 登記及聯絡已核實 · 請自行判斷</span>'}</div>
    <div class="tags">${d.spec.map(t=>`<span class="tag">${t}</span>`).join('')}</div>
    <div class="quote">💬 Threads 評語撮要<br>${d.quote}</div>
    <div class="meta">📍 ${d.address}<br>☎️ <a href="tel:${d.phone.replace(/-/g,'')}">${d.phone}</a></div>
