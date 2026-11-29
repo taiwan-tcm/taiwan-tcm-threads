@@ -33,6 +33,11 @@ footer{max-width:980px;margin:auto;padding:0 20px 40px;color:var(--muted);font-s
 .badge{display:inline-block;font-size:12px;padding:4px 9px;border-radius:999px;font-weight:700}
 .badge.multi{background:#dcefe2;color:#1d5c3a}
 .badge.single{background:#fdf0d3;color:#7a5b12}
+.count{max-width:980px;margin:0 auto;padding:0 20px 6px;color:var(--muted);font-size:14px}
+.pager{max-width:980px;margin:0 auto;padding:6px 20px 30px;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.pager button{padding:9px 14px;border-radius:999px;border:1px solid var(--green);background:#fff;color:var(--green);font-size:14px;cursor:pointer}
+.pager button.active{background:var(--green);color:#fff;font-weight:700}
+.pager button:disabled{opacity:.35;cursor:default}
 </style>
 </head>
 <body>
@@ -59,7 +64,9 @@ footer{max-width:980px;margin:auto;padding:0 20px 40px;color:var(--muted);font-s
   <select id="spec"><option value="">全部專長</option><option>婦科調理</option><option>針灸</option><option>把脈調理</option><option>睡眠</option><option>腸胃／皮膚</option><option>痠痛</option><option>兒少／家庭</option><option>鼻過敏／呼吸</option></select>
 </div>
 
+<div class="count" id="count"></div>
 <main id="list"></main>
+<div class="pager" id="pager"></div>
 
 <footer>
   <p>資料整理日期：2026-11-29。每張卡都有「Threads 原始來源」連結，評語為該帖文／留言的摘要，原文以連結為準。</p>
@@ -94,10 +101,18 @@ const DATA=[
 const MULTI=new Set(["元康中醫診所","翰醫堂崇德中醫診所","常榮中醫診所","好韻中醫診所"]);
 const list=document.getElementById('list'),q=document.getElementById('q'),city=document.getElementById('city'),spec=document.getElementById('spec');
 [...new Set(DATA.map(d=>d.city))].forEach(c=>{const o=document.createElement('option');o.textContent=c;city.appendChild(o)});
+const PAGE_SIZE=12;let page=1;
+const pager=document.getElementById('pager'),count=document.getElementById('count');
+function goPage(n){page=n;render();document.getElementById('list').scrollIntoView({behavior:'smooth',block:'start'})}
 function render(){
  const kw=q.value.trim(),c=city.value,s=spec.value;
  const rows=DATA.filter(d=>(!c||d.city===c)&&(!s||d.spec.includes(s))&&(!kw||JSON.stringify(d).includes(kw)));
- list.innerHTML=rows.length?rows.map(d=>`<article class="card">
+ const totalPages=Math.max(1,Math.ceil(rows.length/PAGE_SIZE));
+ if(page>totalPages)page=totalPages;
+ const pageRows=rows.slice((page-1)*PAGE_SIZE,page*PAGE_SIZE);
+ count.textContent=rows.length?`共 ${rows.length} 間診所 · 第 ${page} / ${totalPages} 頁（每頁 ${PAGE_SIZE} 間）`:'';
+ pager.innerHTML=totalPages>1?`<button ${page===1?'disabled':''} onclick="goPage(${page-1})">← 上一頁</button>`+Array.from({length:totalPages},(_,i)=>`<button class="${page===i+1?'active':''}" onclick="goPage(${i+1})">${i+1}</button>`).join('')+`<button ${page===totalPages?'disabled':''} onclick="goPage(${page+1})">下一頁 →</button>`:'';
+ list.innerHTML=pageRows.length?pageRows.map(d=>`<article class="card">
    <div class="city">${d.city} · ${d.area}</div><h2>${d.clinic}</h2><div class="doctor">${d.doctor}</div>
    <div>${MULTI.has(d.clinic)?'<span class="badge multi">🛡️ 多位網友獨立推薦 · 登記與聯絡方式已核實</span>':'<span class="badge single">單一來源 · 登記與聯絡方式已核實 · 請自行判斷</span>'}</div>
    <div class="tags">${d.spec.map(t=>`<span class="tag">${t}</span>`).join('')}</div>
@@ -109,7 +124,7 @@ function render(){
    <a class="btn" target="_blank" rel="noopener" href="${d.source}">Threads 原始來源</a></div></article>`).join('')
  :'<div class="empty">找不到符合條件的診所，請試著放寬篩選條件。</div>';
 }
-[q,city,spec].forEach(el=>el.addEventListener('input',render));render();
+[q,city,spec].forEach(el=>el.addEventListener('input',()=>{page=1;render()}));render();
 </script>
 </body>
 </html>
