@@ -65,6 +65,7 @@ footer{max-width:980px;margin:auto;padding:0 20px 40px;color:var(--muted);font-s
 </div>
 
 <div class="count" id="count"></div>
+<div class="pager" id="pagerTop"></div>
 <main id="list"></main>
 <div class="pager" id="pager"></div>
 
@@ -102,7 +103,7 @@ const MULTI=new Set(["元康中醫診所","翰醫堂崇德中醫診所","常榮�
 const list=document.getElementById('list'),q=document.getElementById('q'),city=document.getElementById('city'),spec=document.getElementById('spec');
 [...new Set(DATA.map(d=>d.city))].forEach(c=>{const o=document.createElement('option');o.textContent=c;city.appendChild(o)});
 const PAGE_SIZE=12;let page=1;
-const pager=document.getElementById('pager'),count=document.getElementById('count');
+const pager=document.getElementById('pager'),pagerTop=document.getElementById('pagerTop'),count=document.getElementById('count');
 function goPage(n){page=n;render();document.getElementById('list').scrollIntoView({behavior:'smooth',block:'start'})}
 function render(){
  const kw=q.value.trim(),c=city.value,s=spec.value;
@@ -111,7 +112,8 @@ function render(){
  if(page>totalPages)page=totalPages;
  const pageRows=rows.slice((page-1)*PAGE_SIZE,page*PAGE_SIZE);
  count.textContent=rows.length?`共 ${rows.length} 間診所 · 第 ${page} / ${totalPages} 頁（每頁 ${PAGE_SIZE} 間）`:'';
- pager.innerHTML=totalPages>1?`<button ${page===1?'disabled':''} onclick="goPage(${page-1})">← 上一頁</button>`+Array.from({length:totalPages},(_,i)=>`<button class="${page===i+1?'active':''}" onclick="goPage(${i+1})">${i+1}</button>`).join('')+`<button ${page===totalPages?'disabled':''} onclick="goPage(${page+1})">下一頁 →</button>`:'';
+ const pagerHTML=totalPages>1?`<button ${page===1?'disabled':''} onclick="goPage(${page-1})">← 上一頁</button>`+Array.from({length:totalPages},(_,i)=>`<button class="${page===i+1?'active':''}" onclick="goPage(${i+1})">${i+1}</button>`).join('')+`<button ${page===totalPages?'disabled':''} onclick="goPage(${page+1})">下一頁 →</button>`:'';
+ pager.innerHTML=pagerHTML;pagerTop.innerHTML=pagerHTML;
  list.innerHTML=pageRows.length?pageRows.map(d=>`<article class="card">
    <div class="city">${d.city} · ${d.area}</div><h2>${d.clinic}</h2><div class="doctor">${d.doctor}</div>
    <div>${MULTI.has(d.clinic)?'<span class="badge multi">🛡️ 多位網友獨立推薦 · 登記與聯絡方式已核實</span>':'<span class="badge single">單一來源 · 登記與聯絡方式已核實 · 請自行判斷</span>'}</div>
