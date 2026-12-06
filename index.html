@@ -62,6 +62,7 @@ footer{max-width:980px;margin:auto;padding:0 20px 40px;color:var(--muted);font-s
   <input id="q" type="search" placeholder="搜尋：醫師、診所、專長、地區…">
   <select id="city"><option value="">全部縣市</option></select>
   <select id="spec"><option value="">全部專長</option><option>婦科調理</option><option>針灸</option><option>把脈調理</option><option>睡眠</option><option>腸胃／皮膚</option><option>痠痛</option><option>兒少／家庭</option><option>鼻過敏／呼吸</option></select>
+  <select id="src"><option value="">全部評語</option><option value="multi">多則評語（多位網友獨立推薦）</option><option value="single">單一則評語</option></select>
 </div>
 
 <div class="count" id="count"></div>
@@ -111,14 +112,14 @@ const DATA=[
 
 ];
 const MULTI=new Set(["元康中醫診所","翰醫堂崇德中醫診所","常榮中醫診所","好韻中醫診所"]);
-const list=document.getElementById('list'),q=document.getElementById('q'),city=document.getElementById('city'),spec=document.getElementById('spec');
+const list=document.getElementById('list'),q=document.getElementById('q'),city=document.getElementById('city'),spec=document.getElementById('spec'),src=document.getElementById('src');
 [...new Set(DATA.map(d=>d.city))].forEach(c=>{const o=document.createElement('option');o.textContent=c;city.appendChild(o)});
 const PAGE_SIZE=12;let page=1;
 const pager=document.getElementById('pager'),pagerTop=document.getElementById('pagerTop'),count=document.getElementById('count');
 function goPage(n){page=n;render();document.getElementById('list').scrollIntoView({behavior:'smooth',block:'start'})}
 function render(){
- const kw=q.value.trim(),c=city.value,s=spec.value;
- const rows=DATA.filter(d=>(!c||d.city===c)&&(!s||d.spec.includes(s))&&(!kw||JSON.stringify(d).includes(kw)));
+ const kw=q.value.trim(),c=city.value,s=spec.value,r=src.value;
+ const rows=DATA.filter(d=>(!c||d.city===c)&&(!s||d.spec.includes(s))&&(!r||(r==='multi'?MULTI.has(d.clinic):!MULTI.has(d.clinic)))&&(!kw||JSON.stringify(d).includes(kw)));
  const totalPages=Math.max(1,Math.ceil(rows.length/PAGE_SIZE));
  if(page>totalPages)page=totalPages;
  const pageRows=rows.slice((page-1)*PAGE_SIZE,page*PAGE_SIZE);
@@ -137,7 +138,7 @@ function render(){
    <a class="btn" target="_blank" rel="noopener" href="${d.source}">Threads 原始來源</a></div></article>`).join('')
  :'<div class="empty">找不到符合條件的診所，請試著放寬篩選條件。</div>';
 }
-[q,city,spec].forEach(el=>el.addEventListener('input',()=>{page=1;render()}));render();
+[q,city,spec,src].forEach(el=>el.addEventListener('input',()=>{page=1;render()}));render();
 </script>
 </body>
 </html>
