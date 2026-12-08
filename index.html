@@ -71,7 +71,7 @@ footer{max-width:980px;margin:auto;padding:0 20px 40px;color:var(--muted);font-s
 <div class="pager" id="pager"></div>
 
 <footer>
-  <p>資料整理日期：2026-12-06。每張卡都有「Threads 原始來源」連結，評語為該帖文／留言的摘要，原文以連結為準。</p>
+  <p>資料整理日期：2026-12-08。每張卡都有「Threads 原始來源」連結，評語為該帖文／留言的摘要，原文以連結為準。</p>
   <p>入選原則：① Threads 有具體個人經驗描述（不收純診所自家宣傳、不收業配）；② 醫師與診所名稱可核實；③ 電話／地址可在官方／健保公開醫療資料核對；④ 標示佐證強度（多位獨立推薦／單一來源）。本站不接受付費收錄，亦沒有辦法保證每則網路評語絕對真實 — 請參考多個來源並自行判斷。</p>
   <p>更正／下架：如資料有誤、評語有問題，或診所希望下架，請到 <a href="https://github.com/taiwan-tcm/taiwan-tcm-threads/issues" target="_blank" rel="noopener">GitHub Issues</a> 提出；收到可信反證或發現來源失效，該條目會下架複查。</p>
 </footer>
@@ -108,7 +108,11 @@ const DATA=[
  {city:"台南市",area:"北區 · 西門路三段",clinic:"參神堂中醫診所",doctor:"參神堂女醫師",spec:["婦科調理"],quote:"網友親身分享：備孕近一年、月經量越來越少，到參神堂找女醫師看診，服用約一個月的中藥調理後順利懷孕；留言補充服藥約一週便感覺有效果。",phone:"06-2230932",address:"台南市北區西門路三段189號",site:"https://www.facebook.com/profile.php?id=61551362716954",source:"https://www.threads.com/@amber.luvland/post/DY3fvTIk9Lg"},
  {city:"桃園市",area:"蘆竹區 · 中正路",clinic:"南竹中醫診所",doctor:"南竹中醫團隊",spec:["痠痛","針灸"],quote:"網友親身分享：長期腰部不適，換到南竹中醫就診後，疼痛已不如最初劇烈，形容「這家的師傅技術比較好」；診所提供針灸、拔罐、放血、熱敷及藥薰等療法。",phone:"03-2124167",address:"桃園市蘆竹區中正路335號1樓",site:"",source:"https://www.threads.com/@boy83421/post/DTrP3B3kl4L"},
  {city:"屏東縣",area:"恆春鎮 · 勝北路",clinic:"好德堂中醫診所",doctor:"好德堂中醫團隊",spec:["針灸","痠痛","睡眠"],quote:"網友親身分享：曾因尾椎疼痛到診所求診，針灸後有所緩解，現正為睡眠問題接受調理；形容健保針灸加中藥處方費用不高，診所旁邊亦有推拿服務。",phone:"08-8899050",address:"屏東縣恆春鎮勝北路87-1號",site:"",source:"https://www.threads.com/@lele_sweetdiary/post/DgFXBDHGFON"},
- {city:"基隆市",area:"七堵區 · 崇禮街",clinic:"濟德中醫診所",doctor:"楊木己 醫師",spec:["腸胃／皮膚","把脈調理"],quote:"基隆汗皰疹求助帖留言：網友形容七堵濟德中醫「此生推」，表示其他科別亦同樣有效。",phone:"02-24558861",address:"基隆市七堵區崇禮街8號",site:"https://www.facebook.com/%E6%BF%9F%E5%BE%B7%E4%B8%AD%E9%86%AB%E8%A8%BA%E6%89%80-151739041553681/",source:"https://www.threads.com/@kimb_x.x/post/DYtHEIoGVr2"}
+ {city:"基隆市",area:"七堵區 · 崇禮街",clinic:"濟德中醫診所",doctor:"楊木己 醫師",spec:["腸胃／皮膚","把脈調理"],quote:"基隆汗皰疹求助帖留言：網友形容七堵濟德中醫「此生推」，表示其他科別亦同樣有效。",phone:"02-24558861",address:"基隆市七堵區崇禮街8號",site:"https://www.facebook.com/%E6%BF%9F%E5%BE%B7%E4%B8%AD%E9%86%AB%E8%A8%BA%E6%89%80-151739041553681/",source:"https://www.threads.com/@kimb_x.x/post/DYtHEIoGVr2"},
+ {city:"高雄市",area:"苓雅區 · 林南街",clinic:"逸丸中醫診所",doctor:"張醫師",spec:["把脈調理"],quote:"網友親身分享：因感冒到逸丸中醫求診，形容張醫師問診非常仔細耐心，像神父聽告解一樣認真傾聽，強力推薦。",phone:"07-2233133",address:"高雄市苓雅區林南街14號1、2樓",site:"",source:"https://www.threads.com/@ysc41529/post/DghsQB8kwYz"},
+ {city:"台中市",area:"西區 · 公益路",clinic:"明忻中醫診所",doctor:"李宗明 院長",spec:["把脈調理"],quote:"網友轉載親身見證：求診者在明忻中醫接受李宗明院長調理，透過每週回診、飲食指導與客製化中藥，數月內減重逾 20 公斤，形容醫師專業又親切。",phone:"04-23202077",address:"台中市西區公益路192-1號1樓",site:"",source:"https://www.threads.com/@baohair0410/post/DgeAmOwEUc4"},
+ {city:"台北市",area:"南港區 · 中坡北路",clinic:"漢唐經方中醫診所",doctor:"漢唐經方中醫團隊",spec:["腸胃／皮膚"],quote:"網友親身調理紀錄：因長期胃食道逆流到漢唐經方中醫求診，經調理後排便變得順暢，正逐步恢復脾胃功能。",phone:"02-27880588",address:"台北市南港區中坡北路66號1樓",site:"",source:"https://www.threads.com/@eeatstaygo/post/DgjmYm4k165"},
+ {city:"雲林縣",area:"斗六市 · 上海路",clinic:"勻安中醫診所",doctor:"王院長",spec:["把脈調理"],quote:"斗六久咳求助帖留言：網友表示自己久咳不癒，看西醫無效後到勻安中醫找王院長，以中藥調養。",phone:"05-5338899",address:"雲林縣斗六市上海路42號",site:"",source:"https://www.threads.com/@bobo_830219/post/DfgH-eDkj3S"}
 
 ];
 const MULTI=new Set(["元康中醫診所","翰醫堂崇德中醫診所","常榮中醫診所","好韻中醫診所"]);
