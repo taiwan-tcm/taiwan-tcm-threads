@@ -71,7 +71,7 @@ footer{max-width:980px;margin:auto;padding:0 20px 40px;color:var(--muted);font-s
 <div class="pager" id="pager"></div>
 
 <footer>
-  <p>資料整理日期：2026-12-10。每張卡都有「Threads 原始來源」連結，評語為該帖文／留言的摘要，原文以連結為準。</p>
+  <p>資料整理日期：2026-12-11。每張卡都有「Threads 原始來源」連結，評語為該帖文／留言的摘要，原文以連結為準。</p>
   <p>入選原則：① Threads 有具體個人經驗描述（不收純診所自家宣傳、不收業配）；② 醫師與診所名稱可核實；③ 電話／地址可在官方／健保公開醫療資料核對；④ 標示佐證強度（多位獨立推薦／單一來源）。本站不接受付費收錄，亦沒有辦法保證每則網路評語絕對真實 — 請參考多個來源並自行判斷。</p>
   <p>更正／下架：如資料有誤、評語有問題，或診所希望下架，請到 <a href="https://github.com/taiwan-tcm/taiwan-tcm-threads/issues" target="_blank" rel="noopener">GitHub Issues</a> 提出；收到可信反證或發現來源失效，該條目會下架複查。</p>
 </footer>
@@ -112,7 +112,9 @@ const DATA=[
  {city:"高雄市",area:"苓雅區 · 林南街",clinic:"逸丸中醫診所",doctor:"張醫師",spec:["把脈調理"],quote:"網友親身分享：因感冒到逸丸中醫求診，形容張醫師問診非常仔細耐心，像神父聽告解一樣認真傾聽，強力推薦。",phone:"07-2233133",address:"高雄市苓雅區林南街14號1、2樓",site:"",source:"https://www.threads.com/@ysc41529/post/DghsQB8kwYz"},
  {city:"台中市",area:"西區 · 公益路",clinic:"明忻中醫診所",doctor:"李宗明 院長",spec:["把脈調理"],quote:"網友轉載親身見證：求診者在明忻中醫接受李宗明院長調理，透過每週回診、飲食指導與客製化中藥，數月內減重逾 20 公斤，形容醫師專業又親切。",phone:"04-23202077",address:"台中市西區公益路192-1號1樓",site:"",source:"https://www.threads.com/@baohair0410/post/DgeAmOwEUc4"},
  {city:"台北市",area:"南港區 · 中坡北路",clinic:"漢唐經方中醫診所",doctor:"漢唐經方中醫團隊",spec:["腸胃／皮膚"],quote:"網友親身調理紀錄：因長期胃食道逆流到漢唐經方中醫求診，經調理後排便變得順暢，正逐步恢復脾胃功能。",phone:"02-27880588",address:"台北市南港區中坡北路66號1樓",site:"",source:"https://www.threads.com/@eeatstaygo/post/DgjmYm4k165"},
- {city:"雲林縣",area:"斗六市 · 上海路",clinic:"勻安中醫診所",doctor:"王院長",spec:["把脈調理"],quote:"斗六久咳求助帖留言：網友表示自己久咳不癒，看西醫無效後到勻安中醫找王院長，以中藥調養。",phone:"05-5338899",address:"雲林縣斗六市上海路42號",site:"",source:"https://www.threads.com/@bobo_830219/post/DfgH-eDkj3S"}, {city:"新北市",area:"三重區 · 忠孝路二段",clinic:"三重同仁堂中醫診所",doctor:"戴翔羽 院長",spec:["婦科調理","把脈調理","睡眠"],quote:"網友親身分享備孕調理經歷：流產後免疫力低落，反覆感冒、咳嗽及扁桃腺發炎，經戴翔羽院長每週看診及個人化中藥調理後，感冒消失、睡眠改善，經痛、腰痠、腹脹與疲倦亦隨之消除，其後順利懷孕。",phone:"02-29857688",address:"新北市三重區忠孝路二段99號",site:"",source:"https://www.threads.com/@ludy_yang/post/DUDeA7fE1wx"}
+ {city:"雲林縣",area:"斗六市 · 上海路",clinic:"勻安中醫診所",doctor:"王院長",spec:["把脈調理"],quote:"斗六久咳求助帖留言：網友表示自己久咳不癒，看西醫無效後到勻安中醫找王院長，以中藥調養。",phone:"05-5338899",address:"雲林縣斗六市上海路42號",site:"",source:"https://www.threads.com/@bobo_830219/post/DfgH-eDkj3S"},
+ {city:"新北市",area:"三重區 · 忠孝路二段",clinic:"三重同仁堂中醫診所",doctor:"戴翔羽 院長",spec:["婦科調理","把脈調理","睡眠"],quote:"網友親身分享備孕調理經歷：流產後免疫力低落，反覆感冒、咳嗽及扁桃腺發炎，經戴翔羽院長每週看診及個人化中藥調理後，感冒消失、睡眠改善，經痛、腰痠、腹脹與疲倦亦隨之消除，其後順利懷孕。",phone:"02-29857688",address:"新北市三重區忠孝路二段99號",site:"",source:"https://www.threads.com/@ludy_yang/post/DUDeA7fE1wx"},
+ {city:"新北市",area:"中和區 · 安平路",clinic:"永安健康中醫診所",doctor:"永安健康中醫團隊",spec:["把脈調理"],quote:"網友首次求診分享：頭痛三天，原以為是中暑，刮痧後仍未好轉；醫師以 iPad 詳細把脈，診斷為一般感冒，並叮囑飲食宜忌及每次七匙藥粉的服法。",phone:"02-2928-3963",address:"新北市中和區安平路87之5號1樓",site:"https://zh-tw.facebook.com/yahclinic/",source:"https://www.threads.com/@sinyee062647/post/DfkP5Q7k8Hh"}
 
 ];
 const MULTI=new Set(["元康中醫診所","翰醫堂崇德中醫診所","常榮中醫診所","好韻中醫診所"]);
