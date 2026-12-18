@@ -71,7 +71,7 @@ footer{max-width:980px;margin:auto;padding:0 20px 40px;color:var(--muted);font-s
 <div class="pager" id="pager"></div>
 
 <footer>
-  <p>資料整理日期：2026-12-17。每張卡都有「Threads 原始來源」連結，評語為該帖文／留言的摘要，原文以連結為準。</p>
+  <p>資料整理日期：2026-12-18。每張卡都有「Threads 原始來源」連結，評語為該帖文／留言的摘要，原文以連結為準。</p>
   <p>入選原則：① Threads 有具體個人經驗描述（不收純診所自家宣傳、不收業配）；② 醫師與診所名稱可核實；③ 電話／地址可在官方／健保公開醫療資料核對；④ 標示佐證強度（多位獨立推薦／單一來源）。本站不接受付費收錄，亦沒有辦法保證每則網路評語絕對真實 — 請參考多個來源並自行判斷。</p>
   <p>更正／下架：如資料有誤、評語有問題，或診所希望下架，請到 <a href="https://github.com/taiwan-tcm/taiwan-tcm-threads/issues" target="_blank" rel="noopener">GitHub Issues</a> 提出；收到可信反證或發現來源失效，該條目會下架複查。</p>
 </footer>
@@ -126,7 +126,10 @@ const DATA=[
  {city:"新北市",area:"板橋區 · 長安街",clinic:"倪國欽中醫診所",doctor:"倪國欽 醫師",spec:["婦科調理","把脈調理"],quote:"板橋內科、婦科調理求推薦帖文留言分享親身就診經驗：診所使用藥粉，開立自費藥之前，醫師會主動詢問病人意願。",phone:"02-89525988",address:"新北市板橋區長安街331巷23號1樓",site:"",source:"https://www.threads.com/@aliceaaecila/post/DgrBokNkUE0"},
  {city:"新北市",area:"板橋區 · 中山路二段",clinic:"全泰中醫診所",doctor:"全泰中醫團隊",spec:["婦科調理","把脈調理"],quote:"板橋內科、婦科調理求推薦帖文留言推薦全泰中醫，表示診所同時提供藥粉與水煎藥，可依個人需要選擇。",phone:"02-89532998",address:"新北市板橋區中山路二段78號1樓",site:"https://www.facebook.com/%E5%85%A8%E6%B3%B0%E4%B8%AD%E9%86%AB-111929505551514",source:"https://www.threads.com/@aliceaaecila/post/DgrBokNkUE0"},
  {city:"台北市",area:"中正區 · 寧波西街",clinic:"佳譽堂中醫診所",doctor:"黃醫師",spec:["把脈調理"],quote:"網友分享：十多年來一直推薦佳譽堂黃醫師的醫術，認為適合一般身體調理，並提到醫師具中醫博士學位。（帖文寫作「嘉譽堂」，健保登記名稱為「佳譽堂」。）",phone:"02-23931718",address:"台北市中正區寧波西街71號",site:"",source:"https://www.threads.com/@uni_arale/post/Dg9SHXsCYGV"},
- {city:"高雄市",area:"鳳山區 · 華興街",clinic:"天鴻中醫診所",doctor:"賴天鴻 醫師",spec:["腸胃／皮膚","鼻過敏／呼吸"],quote:"網友親身分享：原本對中醫抱持懷疑態度，在天鴻中醫就診後，胃痛與反覆感冒很快獲得緩解，因而改觀並推薦賴天鴻醫師；診所現位於鳳山較安靜的街道，問診依然仔細。",phone:"07-2813438",address:"高雄市鳳山區華興街139號1樓",site:"https://www.facebook.com/profile.php?id=61560790022712",source:"https://www.threads.com/@aliceoo_tsai/post/DgSmB4-k1LV"}
+ {city:"高雄市",area:"鳳山區 · 華興街",clinic:"天鴻中醫診所",doctor:"賴天鴻 醫師",spec:["腸胃／皮膚","鼻過敏／呼吸"],quote:"網友親身分享：原本對中醫抱持懷疑態度，在天鴻中醫就診後，胃痛與反覆感冒很快獲得緩解，因而改觀並推薦賴天鴻醫師；診所現位於鳳山較安靜的街道，問診依然仔細。",phone:"07-2813438",address:"高雄市鳳山區華興街139號1樓",site:"https://www.facebook.com/profile.php?id=61560790022712",source:"https://www.threads.com/@aliceoo_tsai/post/DgSmB4-k1LV"},
+ {city:"台北市",area:"大安區 · 大安路一段",clinic:"當代漢醫苑中醫診所",doctor:"郭育誠 醫師",spec:["婦科調理","把脈調理"],quote:"網友親身分享：曾看過二十多間中醫診所調理婦科及自律神經問題，推薦郭醫師；表示停經兩個月期間就診，服藥後很快見效。網友亦提醒該診所為全自費，醫師會嚴格要求病人依照脈診結果及醫囑配合。",phone:"02-27718936",address:"台北市大安區大安路一段73號4樓",site:"http://www.hancloud.com.tw/",source:"https://www.threads.com/@yswang198/post/DVxAevskqQ9"},
+ {city:"新北市",area:"新莊區 · 幸福路",clinic:"心宇中醫診所",doctor:"廖偉成 醫師",spec:["婦科調理","睡眠","把脈調理"],quote:"同一網友親身分享：廖偉成醫師的調理方式較溫和漸進，曾以耳穴貼幫助入睡，形容效果明顯；醫師學識豐富、問診容易溝通，每次就診後心情都很好。",phone:"02-29900791",address:"新北市新莊區幸福路670巷2弄17號1樓",site:"",source:"https://www.threads.com/@yswang198/post/DVxAevskqQ9"},
+ {city:"台北市",area:"大安區 · 永康街",clinic:"翰德國際中醫診所",doctor:"陳之穎 醫師",spec:["婦科調理","睡眠"],quote:"同一網友親身分享：陳之穎醫師態度溫暖，調理後睡眠質素及月經規律均持續改善；診所接受健保，不會推銷昂貴的自費藥物。",phone:"02-23967366",address:"台北市大安區永康街2巷2號2樓",site:"",source:"https://www.threads.com/@yswang198/post/DVxAevskqQ9"}
 ];
 const MULTI=new Set(["晉暘中醫診所","元康中醫診所","翰醫堂崇德中醫診所","常榮中醫診所","好韻中醫診所","志穎中醫診所","仁和堂中醫診所","博安中醫診所"]);
 const list=document.getElementById('list'),q=document.getElementById('q'),city=document.getElementById('city'),spec=document.getElementById('spec'),src=document.getElementById('src');
