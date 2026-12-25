@@ -71,7 +71,7 @@ footer{max-width:980px;margin:auto;padding:0 20px 40px;color:var(--muted);font-s
 <div class="pager" id="pager"></div>
 
 <footer>
-  <p>資料整理日期：2026-12-23。每張卡都有「Threads 原始來源」連結，評語為該帖文／留言的摘要，原文以連結為準。</p>
+  <p>資料整理日期：2026-12-25。每張卡都有「Threads 原始來源」連結，評語為該帖文／留言的摘要，原文以連結為準。</p>
   <p>入選原則：① Threads 有具體個人經驗描述（不收純診所自家宣傳、不收業配）；② 醫師與診所名稱可核實；③ 電話／地址可在官方／健保公開醫療資料核對；④ 標示佐證強度（多位獨立推薦／單一來源）。本站不接受付費收錄，亦沒有辦法保證每則網路評語絕對真實 — 請參考多個來源並自行判斷。</p>
   <p>更正／下架：如資料有誤、評語有問題，或診所希望下架，請到 <a href="https://github.com/taiwan-tcm/taiwan-tcm-threads/issues" target="_blank" rel="noopener">GitHub Issues</a> 提出；收到可信反證或發現來源失效，該條目會下架複查。</p>
 </footer>
@@ -136,8 +136,11 @@ const DATA=[
  {city:"台中市",area:"南屯區 · 文心南五路",clinic:"寶霖中醫診所",doctor:"寶霖中醫團隊",spec:["把脈調理","腸胃／皮膚","婦科調理"],quote:"網友首次就診分享：醫師把脈後指出其腸胃問題，令其印象深刻。留言有多位網友附和，分享家人服藥後見效，以及不孕、皮膚與消化問題的調理經驗；亦有人提醒收費較高、等候時間較長。此診所非健保特約，就診前請先確認收費。",phone:"04-23800271",address:"台中市南屯區文心南五路516號1樓",site:"",source:"https://www.threads.com/@1020_watch/post/Dg7YOaWoyQH"},
  {city:"桃園市",area:"桃園區 · 春日路",clinic:"王天賜中醫診所",doctor:"王天賜中醫團隊",spec:["針灸","痠痛"],quote:"網友親身分享：原本有背痛，近日頸部僵硬，到王天賜中醫接受針灸與拔罐後，疼痛即時緩解，肩頸亦感到放鬆，並貼出治療照片作證。",phone:"03-3576417",address:"桃園市桃園區春日路1455號1樓",site:"",source:"https://www.threads.com/@yu_1220__yu/post/DgybdwPE9xd"},
  {city:"苗栗縣",area:"竹南鎮 · 民治街",clinic:"紅人奕禾中醫診所",doctor:"紅人奕禾中醫團隊",spec:["針灸","腸胃／皮膚","睡眠"],quote:"網友親身分享：長期腸胃不適、腹瀉情況持續逾半年，並曾受失眠困擾，在該診所接受針灸後情況改善，形容針灸過程不痛、感覺舒適，並推薦醫師。（帖文招牌寫作「紅人藝禾」，健保登記名稱為「紅人奕禾」。）",phone:"037-267686",address:"苗栗縣竹南鎮民治街88號",site:"",source:"https://www.threads.com/@c6h12o6_c3h8/post/Dg9zcHtAVdO"}
+,
+ {city:"台南市",area:"永康區 · 大橋一街",clinic:"鎮安堂中醫診所",doctor:"鎮安堂中醫團隊",spec:["把脈調理"],quote:"台南把脈求推薦帖文中，鎮安堂是留言中最多網友點名的診所，多位網友分享就診與用藥經驗，版主亦表示會優先前往；留言提醒就診前留意掛號截止時間，宜提早到場。",phone:"06-2013036",address:"台南市永康區大橋里大橋一街111號",site:"",source:"https://www.threads.com/@jeannecyj/post/DhHzMNyE7Ey"},
+ {city:"台南市",area:"永康區 · 公園路",clinic:"眾生堂中醫診所",doctor:"父女檔醫師",spec:["把脈調理"],quote:"同一台南把脈求推薦帖文中，多位網友點名永康眾生堂，形容為父女檔執業、需要預約；留言亦分享個人調理與備孕相關經驗，並提醒醫師與病人之間的契合度因人而異。",phone:"06-2723131",address:"台南市永康區西灣里公園路108號1樓",site:"",source:"https://www.threads.com/@jeannecyj/post/DhHzMNyE7Ey"}
 ];
-const MULTI=new Set(["晉暘中醫診所","元康中醫診所","翰醫堂崇德中醫診所","常榮中醫診所","好韻中醫診所","志穎中醫診所","仁和堂中醫診所","博安中醫診所","寶霖中醫診所"]);
+const MULTI=new Set(["晉暘中醫診所","元康中醫診所","翰醫堂崇德中醫診所","常榮中醫診所","好韻中醫診所","志穎中醫診所","仁和堂中醫診所","博安中醫診所","寶霖中醫診所","鎮安堂中醫診所","眾生堂中醫診所","崇仁中醫診所"]);
 const list=document.getElementById('list'),q=document.getElementById('q'),city=document.getElementById('city'),spec=document.getElementById('spec'),src=document.getElementById('src');
 [...new Set(DATA.map(d=>d.city))].forEach(c=>{const o=document.createElement('option');o.textContent=c;city.appendChild(o)});
 const PAGE_SIZE=12;let page=1;
