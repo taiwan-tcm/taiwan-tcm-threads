@@ -71,7 +71,7 @@ footer{max-width:980px;margin:auto;padding:0 20px 40px;color:var(--muted);font-s
 <div class="pager" id="pager"></div>
 
 <footer>
-  <p>資料整理日期：2026-12-31。每張卡都有「Threads 原始來源」連結，評語為該帖文／留言的摘要，原文以連結為準。</p>
+  <p>資料整理日期：2027-01-01。每張卡都有「Threads 原始來源」連結，評語為該帖文／留言的摘要，原文以連結為準。</p>
   <p>入選原則：① Threads 有具體個人經驗描述（不收純診所自家宣傳、不收業配）；② 醫師與診所名稱可核實；③ 電話／地址可在官方／健保公開醫療資料核對；④ 標示佐證強度（多位獨立推薦／單一來源）。本站不接受付費收錄，亦沒有辦法保證每則網路評語絕對真實 — 請參考多個來源並自行判斷。</p>
   <p>更正／下架：如資料有誤、評語有問題，或診所希望下架，請到 <a href="https://github.com/taiwan-tcm/taiwan-tcm-threads/issues" target="_blank" rel="noopener">GitHub Issues</a> 提出；收到可信反證或發現來源失效，該條目會下架複查。</p>
 </footer>
@@ -153,10 +153,11 @@ const DATA=[
  {city:"台北市",area:"中山區 · 吉林路",clinic:"長榮中醫診所（台北院區）",doctor:"林朝慶 醫師",spec:["體重管理","針灸","睡眠","痠痛"],quote:"台北中醫求推薦帖文留言：網友分享自己與朋友在吉林路長榮中醫診所找林朝慶醫師看診，減肥、脛骨痠痛、失眠與暈眩方面的療效都很好，並形容醫師針灸很厲害。",phone:"02-25362018",address:"台北市中山區吉林路245號1、2樓",site:"https://crcmc.com.tw/page/tp-time",source:"https://www.threads.com/@____led_/post/Df9htG7GHXR"},
  {city:"高雄市",area:"三民區 · 博愛一路",clinic:"博愛馬光中醫婦幼診所",doctor:"蔡明兌 醫師",spec:["婦科調理"],quote:"高雄求醫帖文留言：網友表示經婆婆推薦到博愛馬光找蔡明兌醫師調理，經痛明顯改善，經期亦較順暢。",phone:"07-3232312",address:"高雄市三民區博愛一路55號1-2樓",site:"https://www.ma-kuang.com.tw/",source:"https://www.threads.com/@yayun1120/post/Dal6zu5gV7s"},
  {city:"台北市",area:"信義區 · 松山路465巷",clinic:"三稜中醫診所",doctor:"蘇三稜 醫師",spec:["婦科調理","針灸","痠痛"],quote:"網友親身分享八年中醫就診經驗，首選信義區蘇醫師：因長期經前偏頭痛與下背痛就診，服用十天中藥配合針灸及作息飲食建議後，三個月內未再出現頭痛與背痛；其後亦間歇回診。留言有網友補充診所名稱、地址與門診時間。（留言寫作「稜中醫診所」，健保登記名稱為「三稜中醫診所」。）",phone:"02-27283288",address:"台北市信義區松山路465巷8號",site:"",source:"https://www.threads.com/@milly78567/post/DhlAcPoEizW"},
- {city:"新竹市",area:"東區 · 南大路一段",clinic:"天水中醫診所",doctor:"陳俊佑 醫師",spec:["腸胃／皮膚","把脈調理"],quote:"網友親身分享：因胃食道逆流到天水中醫就診，配合西藥治療約四個月後情況改善，讚醫師問診方式溫和；帖文附診所 Google 地圖資料（4.9 分）作推薦。",phone:"03-5628855",address:"新竹市東區南大路一段736之6號1樓",site:"",source:"https://www.threads.com/@star__902/post/DhjtQYzE8vZ"}
+ {city:"新竹市",area:"東區 · 南大路一段",clinic:"天水中醫診所",doctor:"陳俊佑 醫師",spec:["腸胃／皮膚","把脈調理"],quote:"網友親身分享：因胃食道逆流到天水中醫就診，配合西藥治療約四個月後情況改善，讚醫師問診方式溫和；帖文附診所 Google 地圖資料（4.9 分）作推薦。",phone:"03-5628855",address:"新竹市東區南大路一段736之6號1樓",site:"",source:"https://www.threads.com/@star__902/post/DhjtQYzE8vZ"},
+ {city:"台中市",area:"太平區 · 宜昌路",clinic:"日昇中醫診所",doctor:"日昇中醫團隊",spec:["痠痛"],quote:"網友親身分享：推薦太平日昇中醫診所，醫師治療腰背痛及手術後復原效果良好，收費公道；留言另有網友表示經常到該診所求診，形容醫師親切、醫術好，櫃檯人員亦很溫暖。",phone:"04-23932608",address:"台中市太平區宜昌路263號1樓",site:"",source:"https://www.threads.com/@laluo14/post/DhmJPb4jcvY"}
 ];
 
-const MULTI=new Set(["晉暘中醫診所","元康中醫診所","翰醫堂崇德中醫診所","常榮中醫診所","好韻中醫診所","志穎中醫診所","仁和堂中醫診所","博安中醫診所","寶霖中醫診所","鎮安堂中醫診所","眾生堂中醫診所","崇仁中醫診所","斌德中醫診所","幸吉堂中醫診所"]);
+const MULTI=new Set(["晉暘中醫診所","元康中醫診所","翰醫堂崇德中醫診所","常榮中醫診所","好韻中醫診所","志穎中醫診所","仁和堂中醫診所","博安中醫診所","寶霖中醫診所","鎮安堂中醫診所","眾生堂中醫診所","崇仁中醫診所","斌德中醫診所","幸吉堂中醫診所","日昇中醫診所"]);
 const list=document.getElementById('list'),q=document.getElementById('q'),city=document.getElementById('city'),spec=document.getElementById('spec'),src=document.getElementById('src');
 [...new Set(DATA.map(d=>d.city))].forEach(c=>{const o=document.createElement('option');o.textContent=c;city.appendChild(o)});
 const PAGE_SIZE=12;let page=1;
